@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: consolas;
+}
+
+::selection {
+    background-color: #4B7399;
+    color: #EAE9D2;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background-color: #302E2B;
+    display: flex;
+}
+
+a {
+    text-decoration: none;
+    color: #000;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.about-me {
+    width: 500px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 50px;
+    background-color: rgb(234, 233, 210);
+    z-index: 99999;
+    box-shadow: 10px 0px 20px #00000071;
+    padding: 10px;
+    position: absolute;
+    transition: transform ease-in-out .3s;
+}
+
+.x {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 20px;
+    cursor: pointer;
+}
+
+.menu {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 20px;
+    cursor: pointer;
+}
+
+.about-me-text {
+    font-size: 28px;
+    font-family: consolas;
+    text-align: center;
+}
+
+.about-me-text p:hover {
+    text-decoration: underline;
+    color: #4B7399;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.button {
+    width: 64px;
+    height: 64px;
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #2e2e2e44;
+}
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 2px 5px #0000003d;
+}
+.button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+.button img {
+    width: 100%;
+}
+
+.chess_board {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    max-width: 512px;
+    max-height: 512px;
+    display: grid;
+    grid-template-columns: repeat(8, 64px);
+    grid-template-rows: repeat(8, 64px);
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    overflow: hidden;
+    box-shadow: 5px 5px 10px #8383834f;
+    scale: 1.2;
+}
+
+.white_box {
+    width: 64px;
+    height: 64px;
+    background-color: #EAE9D2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dark_box {
+    width: 64px;
+    height: 64px;
+    background-color: #4B7399;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pieces {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    filter: drop-shadow(2px 2px 5px #0000002f);
+}
+.pieces:active {
+    cursor: grabbing;
+}
+
+.pieces.floating {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+  transform: translate(-50%,-50%) scale(1);
+  transition: transform 160ms ease, opacity 120ms linear;
+  z-index: 9999;
+  will-change: transform, opacity;
+  opacity: 0.98;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45));
+  cursor: grabbing;
+}
+.pieces.floating.shrink {
+  transform: translate(-50%,-50%) scale(0.92);
+  opacity: 0.9;
+  cursor: grabbing;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999999;
+    font-size: 36px;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.restart {
+    margin-top: 20px;
+    padding: 10px 40px;
+    font-size: 24px;
+    cursor: pointer;
+    background-color: #EAE9D2;
+    color: #4B7399;
+    border-bottom: 5px  solid #b9b8a4;
+    border-radius: 10px;
+    outline: none;
+    font-weight: bold;
+    transition: all 0.1s;
+}
+.restart:hover {
+    background-color: #F0F0DE;
+    border-bottom: #d5d4c2;
+}
+
+@media only screen and (max-width: 1635px) {
+    .about-me {
+        transform: translateX(-525px);
+    }
+}
+
+@media only screen and (max-width: 769px) {
+    .chess_board {
+        scale: 0.8;
+        overflow: auto;
+    }
+}
+
+@media only screen and (max-width: 532px) {
+    .chess_board {
+        width: 100%;
+    }
+}

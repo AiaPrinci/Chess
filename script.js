@@ -138,11 +138,81 @@ menuX.addEventListener("click", () => {
     return outs;
   }
 
-  function knightAttack(from){ const {r,c}=idxToRC(from); const deltas=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]; const out=[]; for(const [dr,dc] of deltas){ const nr=r+dr,nc=c+dc; if(inBounds(nr,nc)) out.push(rcToIdx(nr,nc)); } return out; }
-  function kingAttack(from){ const {r,c}=idxToRC(from); const out=[]; for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){ if(dr===0&&dc===0) continue; const nr=r+dr,nc=c+dc; if(inBounds(nr,nc)) out.push(rcToIdx(nr,nc)); } return out; }
-  function slidingAttackOnBoard(from,deltas,B){ const b=B||board; const {r,c}=idxToRC(from); const out=[]; for(const [dr,dc] of deltas){ let nr=r+dr,nc=c+dc; while(inBounds(nr,nc)){ const idx=rcToIdx(nr,nc); out.push(idx); if(b[idx]) break; nr+=dr; nc+=dc; } } return out; }
-  function isSquareAttackedOnBoard(targetIdx, byWhite, B){ const b=B||board; for(let i=1;i<=64;i++){ const pc=b[i]; if(!pc) continue; if(byWhite && pc[0]!=='w') continue; if(!byWhite && pc[0]!=='b') continue; const t=pc[1]; if(t==='p'){ const {r,c}=idxToRC(i); const dir=pc[0]==='w'?-1:1; for(const dc of [-1,1]){ const nr=r+dir,nc=c+dc; if(inBounds(nr,nc) && rcToIdx(nr,nc)===targetIdx) return true; } } else if(t==='n'){ if(knightAttack(i).includes(targetIdx)) return true; } else if(t==='k'){ if(kingAttack(i).includes(targetIdx)) return true; } else if(t==='b'){ if(slidingAttackOnBoard(i, [[-1,-1],[-1,1],[1,-1],[1,1]], b).includes(targetIdx)) return true; } else if(t==='r'){ if(slidingAttackOnBoard(i, [[-1,0],[1,0],[0,-1],[0,1]], b).includes(targetIdx)) return true; } else if(t==='q'){ if(slidingAttackOnBoard(i, [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]], b).includes(targetIdx)) return true; } } return false; }
-  function findKing(white, B){ const b=B||board; for(let i=1;i<=64;i++) if(b[i]===(white?'wk':'bk')) return i; return null; }
+  function knightAttack(from) { 
+    const {r,c}=idxToRC(from); 
+    const deltas=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]; 
+    const out=[]; 
+    
+    for(const [dr,dc] of deltas) {
+      const nr=r+dr,nc=c+dc; 
+      if(inBounds(nr,nc)) out.push(rcToIdx(nr,nc)); 
+    } 
+    return out; 
+  }
+  function kingAttack(from) { 
+    const {r,c}=idxToRC(from); 
+    const out=[]; 
+    for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) {
+      if(dr===0&&dc===0) continue;
+      const nr=r+dr,nc=c+dc;
+      if(inBounds(nr,nc)) out.push(rcToIdx(nr,nc));
+    }
+    return out; 
+  }
+  function slidingAttackOnBoard(from,deltas,B) { 
+    const b=B||board; 
+    const {r,c}=idxToRC(from); 
+    const out=[]; 
+    for(const [dr,dc] of deltas) { 
+      let nr=r+dr,nc=c+dc; 
+      while(inBounds(nr,nc)) { 
+        const idx=rcToIdx(nr,nc); 
+        out.push(idx); 
+        if(b[idx]) break; 
+        nr+=dr; nc+=dc; 
+      } 
+    } 
+    return out; 
+  }
+  function isSquareAttackedOnBoard(targetIdx, byWhite, B) { 
+    const b=B||board; 
+    for(let i=1;i<=64;i++) { 
+      const pc=b[i]; 
+      if(!pc) continue; 
+      if(byWhite && pc[0]!=='w') continue; 
+      if(!byWhite && pc[0]!=='b') continue; 
+      const t=pc[1]; 
+      if(t==='p'){ 
+        const {r,c}=idxToRC(i); 
+        const dir=pc[0]==='w'?-1:1; 
+        for(const dc of [-1,1]) { 
+          const nr=r+dir,nc=c+dc; 
+          if(inBounds(nr,nc) && rcToIdx(nr,nc)===targetIdx) return true; 
+        } 
+      } 
+      else if(t==='n') {
+        if(knightAttack(i).includes(targetIdx)) return true; 
+      } 
+      else if(t==='k') { 
+        if(kingAttack(i).includes(targetIdx)) return true; 
+      } 
+      else if(t==='b') { 
+        if(slidingAttackOnBoard(i, [[-1,-1],[-1,1],[1,-1],[1,1]], b).includes(targetIdx)) return true; 
+      } 
+      else if(t==='r') { 
+        if(slidingAttackOnBoard(i, [[-1,0],[1,0],[0,-1],[0,1]], b).includes(targetIdx)) return true; 
+      } 
+      else if(t==='q'){ 
+        if(slidingAttackOnBoard(i, [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]], b).includes(targetIdx)) return true; 
+      } 
+    } 
+    return false; 
+  }
+  function findKing(white, B) { 
+    const b=B||board; 
+    for(let i=1;i<=64;i++) if(b[i]===(white?'wk':'bk')) return i; 
+    return null; 
+  }
 
   function simulateMove(from,to,B,movedFlags,ep){
     const nb = B.slice(); const nf = Object.assign({}, movedFlags); let newEP = null;

@@ -22,13 +22,7 @@ To run the project locally:
    git clone https://github.com/AiaPrinci/Chess.git
    ```
 
-2. Navigate to the project directory:
-
-   ```bash
-   cd Chess
-   ```
-
-3. Open `index.html` in your browser.
+2. Open `index.html` in your browser.
 
 ## <img src="https://api.iconify.design/lucide/user-round.svg?color=%23888888" width="20" height="20" align="center" /> Author
 

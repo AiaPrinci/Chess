@@ -28,7 +28,7 @@ To run the project locally:
 
 **Davit Jimsheleishvili**
 
-- Website: [davitjimsheleishvili.netlify.app](https://davitjimsheleishvili.netlify.app/)
+- Portfolio: [davitjimsheleishvili.netlify.app](https://davitjimsheleishvili.netlify.app/)
 - Project: [GeoChess](https://geochess.netlify.app/)
 
 ---
